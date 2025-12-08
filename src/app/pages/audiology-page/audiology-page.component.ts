@@ -31,8 +31,11 @@ import { AudiogramGraphModalComponent } from '../../molecules/audiogram-graph-mo
       <app-audiology-template [date]="state.patient().fecha" (requestMock)="state.loadMockData()">
         <div class="layout">
           <div class="layout__left">
-            <div class="info-scroll">
-              <app-patient-info />
+            <div class="info-panel">
+              <div class="info-panel__head">Datos del paciente</div>
+              <div class="info-panel__body">
+                <app-patient-info />
+              </div>
             </div>
           </div>
           <div class="layout__profile">
@@ -104,10 +107,26 @@ import { AudiogramGraphModalComponent } from '../../molecules/audiogram-graph-mo
         max-width: 100%;
         display: block;
       }
-      .info-scroll {
+      .info-panel {
+        border: 1px solid var(--border-200);
+        border-radius: var(--radius-md);
+        background: white;
+        box-shadow: var(--shadow-sm);
+        overflow: hidden;
+        display: grid;
+        grid-template-rows: auto 1fr;
+        max-height: 75vh;
+      }
+      .info-panel__head {
+        padding: 12px 14px;
+        font-weight: 800;
+        background: var(--bg-10);
+        border-bottom: 1px solid var(--border-200);
+      }
+      .info-panel__body {
         max-height: 75vh;
         overflow-y: auto;
-        padding-right: 8px;
+        padding: var(--space-3);
       }
       .actions-bar {
         margin-top: var(--space-3);
@@ -129,7 +148,10 @@ import { AudiogramGraphModalComponent } from '../../molecules/audiogram-graph-mo
         .layout {
           grid-template-columns: 1fr;
         }
-        .info-scroll {
+        .info-panel {
+          max-height: none;
+        }
+        .info-panel__body {
           max-height: none;
         }
       }
