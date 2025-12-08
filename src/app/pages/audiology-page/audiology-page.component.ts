@@ -31,7 +31,9 @@ import { AudiogramGraphModalComponent } from '../../molecules/audiogram-graph-mo
       <app-audiology-template [date]="state.patient().fecha" (requestMock)="state.loadMockData()">
         <div class="layout">
           <div class="layout__left">
-            <app-patient-info />
+            <div class="info-scroll">
+              <app-patient-info />
+            </div>
           </div>
           <div class="layout__profile">
             <app-photo-capture
@@ -102,6 +104,11 @@ import { AudiogramGraphModalComponent } from '../../molecules/audiogram-graph-mo
         max-width: 100%;
         display: block;
       }
+      .info-scroll {
+        max-height: 75vh;
+        overflow-y: auto;
+        padding-right: 8px;
+      }
       .actions-bar {
         margin-top: var(--space-3);
         display: flex;
@@ -121,6 +128,9 @@ import { AudiogramGraphModalComponent } from '../../molecules/audiogram-graph-mo
       @media (max-width: 900px) {
         .layout {
           grid-template-columns: 1fr;
+        }
+        .info-scroll {
+          max-height: none;
         }
       }
     `

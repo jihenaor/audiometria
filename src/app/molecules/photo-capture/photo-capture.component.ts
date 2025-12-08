@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnDestroy, Output, signal } from '@angular/core';
+import { Component, ElementRef, EventEmitter, Input, OnDestroy, Output, ViewChild, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 @Component({
@@ -16,23 +16,20 @@ import { CommonModule } from '@angular/common';
           <input type="file" accept="image/*" capture="environment" (change)="onFile($event)" hidden />
           [img] Subir foto
         </label>
-        <button type="button" class="btn" (click)="openCamera(vidCam)">[cam] Abrir camara</button>
+        <button type="button" class="btn" (click)="openCamera()">[cam] Abrir camara</button>
         <button type="button" class="ghost" (click)="clear()">[x] Borrar</button>
       </div>
 
-      <video #vidCam hidden playsinline></video>
-      <canvas #snapCam hidden></canvas>
-
-      <div class="overlay" *ngIf="cameraOpen()">
+      <div class="overlay" [class.is-open]="cameraOpen()" aria-hidden="{{ !cameraOpen() }}">
         <div class="dialog">
           <header>
             <div class="title">Camara</div>
             <button type="button" class="ghost" (click)="closeCamera()">Cerrar</button>
           </header>
-          <video #vid autoplay playsinline></video>
-          <canvas #snap hidden></canvas>
+          <video #liveVideo autoplay playsinline muted></video>
+          <canvas #snapshotCanvas hidden></canvas>
           <div class="live-actions">
-            <button type="button" class="btn" (click)="takeSnapshot(vid, snap)">Capturar</button>
+            <button type="button" class="btn" (click)="takeSnapshot()">Capturar</button>
             <button type="button" class="ghost" (click)="closeCamera()">Cancelar</button>
           </div>
         </div>
@@ -65,6 +62,7 @@ import { CommonModule } from '@angular/common';
       .actions {
         display: flex;
         gap: 8px;
+        flex-wrap: wrap;
       }
       .btn,
       .ghost {
@@ -91,19 +89,24 @@ import { CommonModule } from '@angular/common';
         position: fixed;
         inset: 0;
         background: rgba(15, 23, 42, 0.45);
-        display: grid;
+        display: none;
         place-items: center;
         z-index: 30;
         padding: 16px;
+      }
+      .overlay.is-open {
+        display: grid;
       }
       .dialog {
         background: white;
         border-radius: var(--radius-lg);
         padding: var(--space-4);
         width: min(720px, 100%);
+        max-height: 90vh;
         display: grid;
         gap: var(--space-3);
         box-shadow: 0 14px 40px rgba(0, 0, 0, 0.18);
+        overflow: auto;
       }
       .dialog video {
         width: 100%;
@@ -115,17 +118,32 @@ import { CommonModule } from '@angular/common';
         align-items: center;
         justify-content: space-between;
       }
+      @media (max-width: 640px) {
+        .actions,
+        .live-actions {
+          flex-direction: column;
+        }
+        .btn,
+        .ghost {
+          width: 100%;
+        }
+        .dialog {
+          width: 100%;
+          padding: var(--space-3);
+        }
+      }
     `
   ]
 })
 export class PhotoCaptureComponent implements OnDestroy {
   @Input() photo: string | null = null;
   @Output() photoChange = new EventEmitter<string | null>();
+  @ViewChild('liveVideo') liveVideo?: ElementRef<HTMLVideoElement>;
+  @ViewChild('snapshotCanvas') snapshotCanvas?: ElementRef<HTMLCanvasElement>;
 
   streaming = signal(false);
   cameraOpen = signal(false);
   private stream: MediaStream | null = null;
-  private video?: HTMLVideoElement;
 
   async onFile(event: Event) {
     const input = event.target as HTMLInputElement;
@@ -140,14 +158,21 @@ export class PhotoCaptureComponent implements OnDestroy {
     this.photoChange.emit(null);
   }
 
-  async openCamera(videoEl: HTMLVideoElement) {
+  async openCamera() {
+    this.cameraOpen.set(true);
+    await this.startStream();
+  }
+
+  private async startStream() {
+    if (!navigator.mediaDevices?.getUserMedia) return;
+    const videoEl = this.liveVideo?.nativeElement;
+    if (!videoEl) return;
+
     try {
       this.stream = await navigator.mediaDevices.getUserMedia({ video: true });
-      this.video = videoEl;
-      this.video.srcObject = this.stream;
-      await this.video.play();
+      videoEl.srcObject = this.stream;
+      await videoEl.play();
       this.streaming.set(true);
-      this.cameraOpen.set(true);
     } catch (err) {
       console.error('No se pudo acceder a la camara', err);
       this.streaming.set(false);
@@ -162,14 +187,18 @@ export class PhotoCaptureComponent implements OnDestroy {
       this.stream.getTracks().forEach((t) => t.stop());
       this.stream = null;
     }
-    if (this.video) {
-      this.video.pause();
-      this.video.srcObject = null;
+    const videoEl = this.liveVideo?.nativeElement;
+    if (videoEl) {
+      videoEl.pause();
+      videoEl.srcObject = null;
     }
   }
 
-  takeSnapshot(videoEl: HTMLVideoElement, canvasEl: HTMLCanvasElement) {
+  takeSnapshot() {
     if (!this.streaming()) return;
+    const videoEl = this.liveVideo?.nativeElement;
+    const canvasEl = this.snapshotCanvas?.nativeElement;
+    if (!videoEl || !canvasEl) return;
     const ctx = canvasEl.getContext('2d');
     if (!ctx) return;
     canvasEl.width = videoEl.videoWidth;
