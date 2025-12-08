@@ -172,7 +172,7 @@ export class PhotoCaptureComponent implements OnDestroy {
     queueMicrotask(() => this.startStream());
   }
 
-  private async startStream() {
+  private async startStream(): Promise<void> {
     if (!navigator.mediaDevices?.getUserMedia) return;
     const videoEl = this.liveVideo?.nativeElement;
     if (!videoEl) return;
