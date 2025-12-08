@@ -5,7 +5,7 @@
   "scripts": {
     "start": "ng serve",
     "build": "ng build",
-    "build:pages": "ng build --configuration production --base-href ./",
+    "build:pages": "ng build --configuration production --base-href /audiometria/ --output-path dist/fonoaudiologia-web/browser",
     "lint": "ng lint",
     "test": "ng test"
   },
@@ -26,6 +26,7 @@
     "@angular/cli": "^19.0.0",
     "@angular/compiler-cli": "^19.0.0",
     "@types/node": "^20.11.30",
+    "angular-cli-ghpages": "^2.0.3",
     "typescript": "^5.5.4"
   }
 }

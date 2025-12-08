@@ -1,14 +1,10 @@
-## Propuesta Comercial (enfoque valor)
-- **Qué gana tu equipo:** Información audiológica centralizada en web, menos tiempo transcribiendo, acceso desde cualquier dispositivo y captura directa de firma/foto sin papeles.
-- **Experiencia del usuario:** Flujo sencillo: login, buscar/registrar paciente, llenar ficha, capturar foto/firma, ver gráfica y reporte en un clic, guardar o imprimir.
-- **Velocidad de entrega:** 2–3 semanas para una versión lista con datos mock; +1 semana para conectar con tus APIs y ajustar detalles que pida la clínica.
-- **Listo para publicar:** Incluye despliegue automático a GitHub Pages en cada push (sin pasos manuales). La app queda accesible online para pruebas o uso interno.
-- **Soporte y ajustes:** Incluye dos rondas de ajustes menores después de la entrega inicial.
-- **Alcance clave:**
-  - Ficha audiológica ocupacional completa (datos paciente, antecedentes, audiograma, recomendaciones).
-  - Captura de foto (cámara o archivo) y firma digital.
-  - Gráfica y reporte descargable/visualizable en modal.
-  - Diseño responsivo y adaptable a escritorio/tablet.
+## Propuesta Comercial (enfoque en beneficios)
+- **Valor para tu equipo:** Toda la información audiológica en un solo lugar, accesible desde cualquier dispositivo, con menos papel y menos retrabajo al transcribir.
+- **Experiencia sencilla:** Inicio de sesión, búsqueda/registro de paciente, captura de datos, foto y firma en segundos, visualización de gráfica y reporte en un clic.
+- **Funcionalidades clave:** ficha completa, checklist de antecedentes y exposición, audiograma, recomendaciones, reportes visuales, captura de foto y firma digitales.
+- **Listo para usarse en línea:** Se publica automáticamente al repo, sin pasos manuales; puedes compartir la URL con el equipo de inmediato.
+- **Tiempos cortos:** 2–3 semanas para la versión lista con datos de prueba y 1 semana adicional para conectar con tus APIs y ajustes finos.
+- **Acompañamiento:** Incluye dos rondas de ajustes menores posteriores a la entrega inicial para afinar la experiencia.
 
 ## Propuesta Técnica
 - **Stack:** Angular 19 standalone + signals, TypeScript, CSS tokens/base centralizados. Build con Angular CLI; despliegue estático en GitHub Pages.

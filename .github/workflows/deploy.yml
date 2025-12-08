@@ -33,10 +33,14 @@ jobs:
       - name: Build
         run: npm run build:pages
 
+      - name: Add SPA fallback
+        run: |
+          cp dist/fonoaudiologia-web/browser/index.html dist/fonoaudiologia-web/browser/404.html
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: dist/fonoaudiologia-web
+          path: dist/fonoaudiologia-web/browser
 
   deploy:
     needs: build
