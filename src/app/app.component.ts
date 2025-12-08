@@ -1,14 +1,22 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { AudiologyPageComponent } from './pages/audiology-page/audiology-page.component';
 import { LoginPageComponent } from './pages/login-page/login-page.component';
 import { PatientGatewayComponent } from './pages/patient-gateway/patient-gateway.component';
 import { AppState } from './core/state/app.state';
+import { DocumentModalComponent } from './molecules/document-modal/document-modal.component';
+import { HttpClient } from '@angular/common/http';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [CommonModule, AudiologyPageComponent, LoginPageComponent, PatientGatewayComponent],
+  imports: [
+    CommonModule,
+    AudiologyPageComponent,
+    LoginPageComponent,
+    PatientGatewayComponent,
+    DocumentModalComponent
+  ],
   template: `
     <div class="app-bg">
       <ng-container *ngIf="!state.user(); else authenticated">
@@ -22,6 +30,7 @@ import { AppState } from './core/state/app.state';
             <div class="subtitle">Sesión de {{ state.user()?.name }}</div>
           </div>
           <div class="topbar__actions">
+            <button type="button" (click)="openProposal()">Propuesta</button>
             <button type="button" (click)="state.clearSelection()">Menú pacientes</button>
             <button type="button" class="ghost" (click)="state.logout()">Salir</button>
           </div>
@@ -34,6 +43,13 @@ import { AppState } from './core/state/app.state';
           <app-audiology-page />
         </ng-template>
       </ng-template>
+
+      <app-document-modal
+        [open]="proposalOpen()"
+        title="Propuesta Comercial y Técnica"
+        [content]="proposalContent()"
+        (close)="proposalOpen.set(false)"
+      />
     </div>
   `,
   styles: [
@@ -78,9 +94,29 @@ import { AppState } from './core/state/app.state';
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class AppComponent {
-  constructor(readonly state: AppState) {}
+  proposalOpen = signal(false);
+  proposalContent = signal('');
+
+  constructor(readonly state: AppState, private readonly http: HttpClient) {}
 
   handleLogin(username: string, password: string) {
     this.state.login(username);
+  }
+
+  openProposal() {
+    if (!this.proposalContent()) {
+      this.http.get('assets/PROPUESAS.md', { responseType: 'text' }).subscribe({
+        next: (text) => {
+          this.proposalContent.set(text);
+          this.proposalOpen.set(true);
+        },
+        error: () => {
+          this.proposalContent.set('No se pudo cargar la propuesta.');
+          this.proposalOpen.set(true);
+        }
+      });
+    } else {
+      this.proposalOpen.set(true);
+    }
   }
 }
