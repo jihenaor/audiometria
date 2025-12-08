@@ -1,0 +1,32 @@
+:root {
+  --brand-500: #6b5bff;
+  --brand-400: #7f74ff;
+  --brand-300: #9b93ff;
+  --accent-amber: #ffb347;
+  --bg-00: #f7f8fb;
+  --bg-10: #eef0f7;
+  --bg-card: #ffffff;
+  --border-100: #d9deea;
+  --border-200: #c6ccdc;
+  --text-900: #1e1f29;
+  --text-700: #3b3d4c;
+  --text-500: #6c7082;
+  --shadow-md: 0 8px 32px rgba(17, 23, 41, 0.12);
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --font-sans: 'Nunito', 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+@font-face {
+  font-family: 'Nunito';
+  src: local('Nunito'), url('https://fonts.gstatic.com/s/nunito/v26/XRXI3I6Li01BKofIMN6Zcg.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400 700;
+}

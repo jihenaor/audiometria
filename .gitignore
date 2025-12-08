@@ -1,0 +1,39 @@
+# Node / Angular
+node_modules/
+dist/
+.angular/
+tmp/
+temp/
+
+# IDE / OS
+.idea/
+.vscode/
+*.log
+*.swp
+*.swo
+Thumbs.db
+*.DS_Store
+
+# Build artifacts
+coverage/
+reports/
+
+# Env / secrets
+.env
+.env.local
+
+# Root images (capturas originales)
+/Captura de pantalla 2025-11-14 a la(s) 5.59.54 p.m..png
+/Captura de pantalla 2025-11-14 a la(s) 6.00.50 p.m..png
+/Captura de pantalla 2025-11-14 a la(s) 6.07.34 p.m..png
+/Captura de pantalla 2025-11-14 a la(s) 6.07.39 p.m..png
+/Captura de pantalla 2025-11-14 a la(s) 6.08.09 p.m..png
+/Captura de pantalla 2025-11-14 a la(s) 6.08.18 p.m..png
+/Captura de pantalla 2025-11-14 a la(s) 6.08.23 p.m..png
+/Captura de pantalla 2025-11-14 a la(s) 6.08.30 p.m..png
+/Captura de pantalla 2025-11-14 a la(s) 6.08.59 p.m..png
+/screen1.png
+/screen2.png
+/report.png
+/recs.png
+/graph.png
