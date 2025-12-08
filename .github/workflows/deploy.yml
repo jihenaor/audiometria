@@ -31,7 +31,10 @@ jobs:
         run: npm ci
 
       - name: Build
-        run: npm run build:pages
+        run: |
+          REPO_NAME=${GITHUB_REPOSITORY##*/}
+          if [[ "$REPO_NAME" == *.github.io ]]; then BASE="/"; else BASE="/$REPO_NAME/"; fi
+          npm run build:pages -- --base-href "$BASE"
 
       - name: Add SPA fallback
         run: |
