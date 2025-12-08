@@ -33,7 +33,7 @@ jobs:
       - name: Build
         run: |
           REPO_NAME=${GITHUB_REPOSITORY##*/}
-          if [[ "$REPO_NAME" == *.github.io ]]; then BASE="/"; else BASE="/$REPO_NAME/"; fi
+          BASE="/$REPO_NAME/"
           npm run build:pages -- --base-href "$BASE"
 
       - name: Add SPA fallback
@@ -48,7 +48,7 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-latest
-    environment:
+    environment:  
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
