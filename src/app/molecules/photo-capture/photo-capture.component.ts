@@ -30,6 +30,13 @@ import { CommonModule } from '@angular/common';
           <canvas #snapshotCanvas hidden></canvas>
           <div class="live-actions">
             <button type="button" class="btn" (click)="takeSnapshot()">Capturar</button>
+            <button
+              type="button"
+              class="ghost"
+              (click)="toggleCamera()"
+            >
+              Cambiar a {{ cameraMode === 'environment' ? 'frontal' : 'trasera' }}
+            </button>
             <button type="button" class="ghost" (click)="closeCamera()">Cancelar</button>
           </div>
         </div>
@@ -144,6 +151,7 @@ export class PhotoCaptureComponent implements OnDestroy {
   streaming = signal(false);
   cameraOpen = signal(false);
   private stream: MediaStream | null = null;
+  cameraMode: 'environment' | 'user' = 'environment';
 
   async onFile(event: Event) {
     const input = event.target as HTMLInputElement;
@@ -170,11 +178,18 @@ export class PhotoCaptureComponent implements OnDestroy {
     if (!videoEl) return;
 
     try {
-      this.stream = await navigator.mediaDevices.getUserMedia({ video: true });
+      this.stream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: this.cameraMode }
+      });
       videoEl.srcObject = this.stream;
       await videoEl.play();
       this.streaming.set(true);
     } catch (err) {
+      // try fallback to the opposite camera if the requested one fails
+      if (this.cameraMode === 'environment') {
+        this.cameraMode = 'user';
+        return this.startStream();
+      }
       console.error('No se pudo acceder a la camara', err);
       this.streaming.set(false);
       this.cameraOpen.set(false);
@@ -182,17 +197,8 @@ export class PhotoCaptureComponent implements OnDestroy {
   }
 
   closeCamera() {
-    this.streaming.set(false);
     this.cameraOpen.set(false);
-    if (this.stream) {
-      this.stream.getTracks().forEach((t) => t.stop());
-      this.stream = null;
-    }
-    const videoEl = this.liveVideo?.nativeElement;
-    if (videoEl) {
-      videoEl.pause();
-      videoEl.srcObject = null;
-    }
+    this.stopStream();
   }
 
   takeSnapshot() {
@@ -210,7 +216,30 @@ export class PhotoCaptureComponent implements OnDestroy {
     this.closeCamera();
   }
 
+  async toggleCamera() {
+    this.cameraMode = this.cameraMode === 'environment' ? 'user' : 'environment';
+    await this.restartStream();
+  }
+
+  private async restartStream() {
+    this.stopStream();
+    queueMicrotask(() => this.startStream());
+  }
+
+  private stopStream() {
+    this.streaming.set(false);
+    if (this.stream) {
+      this.stream.getTracks().forEach((t) => t.stop());
+      this.stream = null;
+    }
+    const videoEl = this.liveVideo?.nativeElement;
+    if (videoEl) {
+      videoEl.pause();
+      videoEl.srcObject = null;
+    }
+  }
+
   ngOnDestroy() {
-    this.closeCamera();
+    this.stopStream();
   }
 }
