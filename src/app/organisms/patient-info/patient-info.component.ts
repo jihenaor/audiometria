@@ -10,7 +10,7 @@ import { AppState } from '../../core/state/app.state';
   standalone: true,
   imports: [CommonModule, TextFieldComponent, SelectFieldComponent, FieldGridComponent],
   template: `
-    <app-field-grid [columns]="'repeat(4, minmax(0, 1fr))'">
+    <app-field-grid>
       <app-text-field
         label="* Nombres"
         [required]="true"
