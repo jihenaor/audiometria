@@ -20,7 +20,7 @@ import { CommonModule } from '@angular/common';
         <button type="button" class="ghost" (click)="clear()">[x] Borrar</button>
       </div>
 
-      <div class="overlay" [class.is-open]="cameraOpen()" aria-hidden="{{ !cameraOpen() }}">
+      <div class="overlay" *ngIf="cameraOpen()">
         <div class="dialog">
           <header>
             <div class="title">Camara</div>
@@ -89,13 +89,10 @@ import { CommonModule } from '@angular/common';
         position: fixed;
         inset: 0;
         background: rgba(15, 23, 42, 0.45);
-        display: none;
+        display: grid;
         place-items: center;
         z-index: 30;
         padding: 16px;
-      }
-      .overlay.is-open {
-        display: grid;
       }
       .dialog {
         background: white;
