@@ -5,7 +5,7 @@
   "scripts": {
     "start": "ng serve",
     "build": "ng build",
-    "build:pages": "ng build --configuration production --base-href /audiometria/ --output-path dist/fonoaudiologia-web/browser",
+    "build:pages": "ng build --configuration production --base-href / --output-path dist/fonoaudiologia-web/browser",
     "lint": "ng lint",
     "test": "ng test"
   },
