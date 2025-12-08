@@ -20,7 +20,7 @@ import { CommonModule } from '@angular/common';
         <button type="button" class="ghost" (click)="clear()">[x] Borrar</button>
       </div>
 
-      <div class="overlay" *ngIf="cameraOpen()">
+      <div class="overlay" [class.is-open]="cameraOpen()">
         <div class="dialog">
           <header>
             <div class="title">Camara</div>
@@ -89,10 +89,13 @@ import { CommonModule } from '@angular/common';
         position: fixed;
         inset: 0;
         background: rgba(15, 23, 42, 0.45);
-        display: grid;
+        display: none;
         place-items: center;
         z-index: 30;
         padding: 16px;
+      }
+      .overlay.is-open {
+        display: grid;
       }
       .dialog {
         background: white;
@@ -157,7 +160,8 @@ export class PhotoCaptureComponent implements OnDestroy {
 
   async openCamera() {
     this.cameraOpen.set(true);
-    await this.startStream();
+    // wait for overlay contents to be in the DOM before accessing the video ref
+    queueMicrotask(() => this.startStream());
   }
 
   private async startStream() {
